@@ -1,0 +1,23 @@
+[tool.poetry]
+name = "assistant-template"
+version = "0.1.0"
+description = "Template project for building SingleAgent assistants with assistant_core"
+authors = ["assistant-template contributors"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "assistant_template" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+assistant-core = { git = "https://github.com/LOBICA/assistant_core.git", tag = "v0.9.1" }
+python-dotenv = "^1.0.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.5"
+
+[tool.poetry.scripts]
+assistant-template = "assistant_template.main:main"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

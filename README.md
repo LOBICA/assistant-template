@@ -1,1 +1,87 @@
 # assistant-template
+
+Template project for building new assistants on top of `assistant_core`.
+
+## What This Template Includes
+
+- A `SingleAgent` graph built with `BuilderContext.create(...)`.
+- A basic `AgentNode` with a simple system prompt.
+- `DateTimeBuilder` wiring so each run has current date/time context.
+- A runnable CLI entrypoint with a stable `thread_id` example.
+- A project architecture reference in `ARCHITECTURE.md`.
+
+## Project Structure
+
+```text
+assistant-template/
+	assistant_template/
+		__init__.py
+		agent.py
+		main.py
+	.env.example
+	ARCHITECTURE.md
+	pyproject.toml
+	README.md
+```
+
+## Quickstart
+
+1. Install dependencies:
+
+```bash
+poetry install
+```
+
+2. Configure environment:
+
+```bash
+cp .env.example .env
+# edit .env and set OPENAI_API_KEY
+```
+
+3. Run the template assistant:
+
+```bash
+poetry run assistant-template
+```
+
+The default run asks: "What is the current date and time?"
+
+## Optional Configuration
+
+### LangSmith Tracing (Optional)
+
+To enable observability and debugging with LangSmith, update your `.env` file:
+
+```bash
+LANGSMITH_TRACING=true
+LANGSMITH_ENDPOINT="https://api.smith.langchain.com"
+LANGSMITH_API_KEY=your_actual_api_key_here
+LANGSMITH_PROJECT=your_project_name_here
+```
+
+LangSmith tracing is disabled by default. Set `LANGSMITH_TRACING=true` only if you have a LangSmith account and want to see traces in your dashboard.
+
+## Dependency Locking Policy
+
+This template commits `poetry.lock`.
+
+- Why: reproducible installs, stable CI, and a consistent starting point for new projects.
+- When to update: only when intentionally changing dependencies (for example, bumping `assistant_core` tag or adding/removing packages).
+- For derived projects: keep the lock file for reproducibility, or regenerate it intentionally if your project needs a different dependency baseline.
+
+## Build API
+
+Use `build_assistant_graph(openai_api_key)` from `assistant_template.agent` to obtain a compiled LangGraph app:
+
+```python
+from assistant_template.agent import build_assistant_graph
+
+graph = build_assistant_graph("your-openai-api-key")
+```
+
+## Extending This Template
+
+- Add custom builders and register them on `SingleAgent` in `assistant_template/agent.py`.
+- Group related tools in builder classes by domain.
+- Keep builder logic in `build(context)` and avoid runtime state in builders.
