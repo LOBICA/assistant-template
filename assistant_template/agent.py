@@ -1,6 +1,7 @@
 """SingleAgent graph builder for assistant-template."""
 
 from langgraph.checkpoint.memory import MemorySaver
+from langgraph.store.memory import InMemoryStore
 
 from assistant_core.builder import BuilderContext, SingleAgent
 from assistant_core.builder.datetime import DateTimeBuilder
@@ -20,8 +21,22 @@ def _agent_factory(model):
     )
 
 
-def build_assistant_graph(openai_api_key: str):
-    """Build and compile a SingleAgent graph with date/time context injection."""
+def build_assistant_graph(openai_api_key: str, checkpointer=None, store=None):
+    """Build and compile a SingleAgent graph with date/time context injection.
+    
+    Args:
+        openai_api_key: OpenAI API key for the model.
+        checkpointer: Optional custom checkpointer. Defaults to MemorySaver.
+        store: Optional custom store. Defaults to InMemoryStore.
+    
+    Returns:
+        Compiled LangGraph workflow.
+    """
+    if checkpointer is None:
+        checkpointer = MemorySaver()
+    if store is None:
+        store = InMemoryStore()
+    
     context = BuilderContext.create(
         {"OPENAI_API_KEY": openai_api_key},
         agent_factory=_agent_factory,
@@ -31,4 +46,7 @@ def build_assistant_graph(openai_api_key: str):
     director.add_builder(DateTimeBuilder())
 
     workflow = director.make(context)
-    return workflow.compile(checkpointer=MemorySaver())
+    return workflow.compile(
+        checkpointer=checkpointer,
+        store=store,
+    )

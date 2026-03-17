@@ -14,7 +14,7 @@ It provides a single, opinionated baseline:
 1. Build a `BuilderContext` with `BuilderContext.create(...)` and an `agent_factory`.
 2. Register builders on a `SingleAgent` director.
 3. Use `DateTimeBuilder` to inject current date/time context via a pre-agent node.
-4. Build and compile the workflow with `MemorySaver` checkpointing.
+4. Build and compile the workflow with checkpointing (conversation state) and a store (long-term data).
 5. Invoke the compiled graph with LangGraph config:
    - `configurable.thread_id` is required for stable conversation threading.
 
@@ -24,10 +24,12 @@ It provides a single, opinionated baseline:
 
 - Defines `SYSTEM_PROMPT`.
 - Defines `_agent_factory(model)` returning an `AgentNode`.
-- Defines `build_assistant_graph(openai_api_key)`:
+- Defines `build_assistant_graph(openai_api_key, checkpointer=None, store=None)`:
   - Creates context with `BuilderContext.create(...)`.
   - Configures `SingleAgent` and registers `DateTimeBuilder`.
-  - Compiles the graph with `MemorySaver`.
+  - Compiles the graph with optional custom `checkpointer` (defaults to `MemorySaver`) and `store` (defaults to `InMemoryStore`).
+  - **Checkpointer**: Persists conversation state and message history per thread.
+  - **Store**: Persists long-term data accessible across conversations (e.g., user profiles, preferences).
 
 ### `assistant_template/main.py`
 
@@ -53,6 +55,7 @@ To evolve this template:
 2. Add pre-agent builders that set `context.entrypoint` for guardrails or context injection.
 3. Keep builders stateless and confine graph wiring to `build(context)`.
 4. Maintain a stable thread id strategy per user/session at runtime.
+5. Substitute the `checkpointer` and `store` implementations for production backends (e.g., PostgreSQL, Redis).
 
 ## Runtime Requirements
 
