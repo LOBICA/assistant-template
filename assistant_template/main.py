@@ -90,5 +90,5 @@ def main(message: str | None) -> None:
     asyncio.run(_run_chat(thread_id=thread_id, message=message))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover
     main()

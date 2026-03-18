@@ -15,12 +15,16 @@ click = "^8.1.8"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.5"
+pytest-cov = "^6.0.0"
 black = "^25.1.0"
 flake8 = "^7.3.0"
 isort = "^6.0.1"
 
 [tool.poetry.scripts]
 assistant-template = "assistant_template.main:main"
+
+[tool.pytest.ini_options]
+addopts = "--cov=assistant_template --cov-report=term-missing"
 
 [tool.isort]
 profile = "black"

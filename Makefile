@@ -1,5 +1,5 @@
 POETRY ?= poetry
-SRC_DIRS := assistant_template
+SRC_DIRS := assistant_template tests
 
 .PHONY: help install lock update format lint test clean
 
