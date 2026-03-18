@@ -24,8 +24,9 @@ It provides a single, opinionated baseline:
 
 - Defines `SYSTEM_PROMPT`.
 - Defines `_agent_factory(model)` returning an `AgentNode`.
-- Defines `build_assistant_graph(openai_api_key, checkpointer=None, store=None)`:
+- Defines `build_assistant_graph(openai_api_key, checkpointer=None, store=None, agent_factory=None)`:
   - Creates context with `BuilderContext.create(...)`.
+  - Uses the provided `agent_factory` when supplied, otherwise falls back to the internal default factory.
   - Configures `SingleAgent` and registers `DateTimeBuilder`.
   - Compiles the graph with optional custom `checkpointer` (defaults to `MemorySaver`) and `store` (defaults to `InMemoryStore`).
   - **Checkpointer**: Persists conversation state and message history per thread.

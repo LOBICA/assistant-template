@@ -91,7 +91,7 @@ This template commits `poetry.lock`.
 
 ## Build API
 
-Use `build_assistant_graph(openai_api_key, checkpointer=None, store=None)` from `assistant_template.agent` to obtain a compiled LangGraph app:
+Use `build_assistant_graph(openai_api_key, checkpointer=None, store=None, agent_factory=None)` from `assistant_template.agent` to obtain a compiled LangGraph app:
 
 ```python
 from assistant_template.agent import build_assistant_graph
@@ -122,6 +122,7 @@ graph = build_assistant_graph(
 - `openai_api_key` (str): Required. OpenAI API key for the model.
 - `checkpointer` (optional): Custom checkpointer for conversation state persistence. Defaults to `MemorySaver` (in-memory).
 - `store` (optional): Custom store for long-term data persistence. Defaults to `InMemoryStore` (in-memory).
+- `agent_factory` (optional): Custom agent factory callable used to create the `AgentNode`. Defaults to the template's internal factory.
 
 ## Extending This Template
 
