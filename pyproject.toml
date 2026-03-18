@@ -11,6 +11,7 @@ packages = [{ include = "assistant_template" }]
 python = "^3.12"
 assistant-core = { git = "https://github.com/LOBICA/assistant_core.git", tag = "v0.9.1" }
 python-dotenv = "^1.0.1"
+click = "^8.1.8"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.5"

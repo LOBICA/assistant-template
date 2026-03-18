@@ -7,7 +7,7 @@ Template project for building new assistants on top of `assistant_core`.
 - A `SingleAgent` graph built with `BuilderContext.create(...)`.
 - A basic `AgentNode` with a simple system prompt.
 - `DateTimeBuilder` wiring so each run has current date/time context.
-- A runnable CLI entrypoint with a stable `thread_id` example.
+- A runnable CLI entrypoint with an auto-generated `thread_id` per execution.
 - A project architecture reference in `ARCHITECTURE.md`.
 
 ## Project Structure
@@ -39,13 +39,21 @@ cp .env.example .env
 # edit .env and set OPENAI_API_KEY
 ```
 
-3. Run the template assistant:
+3. Run the template assistant in interactive mode:
 
 ```bash
 poetry run assistant-template
 ```
 
-The default run asks: "What is the current date and time?"
+You can now chat with the assistant directly from the CLI. Use `/exit` or `/quit` to end the session.
+
+4. Optional one-shot usage:
+
+```bash
+poetry run assistant-template --message "What time is it now?"
+```
+
+The CLI generates a random `thread_id` automatically for each execution and reuses it for that run.
 
 ## Optional Configuration
 

@@ -215,8 +215,8 @@ python-dotenv = "^1.0.1"
 [package.source]
 type = "git"
 url = "https://github.com/LOBICA/assistant_core.git"
-reference = "HEAD"
-resolved_reference = "19e762264fea6e95d3cdca2a3bfbaae1a01054e3"
+reference = "v0.9.1"
+resolved_reference = "760aa1b0d11fc4215d1b43108311b0ea1115a156"
 
 [[package]]
 name = "attrs"
@@ -377,6 +377,20 @@ files = [
     {file = "charset_normalizer-3.4.6-py3-none-any.whl", hash = "sha256:947cf925bc916d90adba35a64c82aace04fa39b46b52d4630ece166655905a69"},
     {file = "charset_normalizer-3.4.6.tar.gz", hash = "sha256:1ae6b62897110aa7c79ea2f5dd38d1abca6db663687c0b1ad9aed6f6bae3d9d6"},
 ]
+
+[[package]]
+name = "click"
+version = "8.3.1"
+description = "Composable command line interface toolkit"
+optional = false
+python-versions = ">=3.10"
+files = [
+    {file = "click-8.3.1-py3-none-any.whl", hash = "sha256:981153a64e25f12d547d3426c367a4857371575ee7ad18df2a6183ab0545b2a6"},
+    {file = "click-8.3.1.tar.gz", hash = "sha256:12ff4785d337a1bb490bb7e9c2b1ee5da3112e94a8622f26a6c77f5d2fc6842a"},
+]
+
+[package.dependencies]
+colorama = {version = "*", markers = "platform_system == \"Windows\""}
 
 [[package]]
 name = "colorama"
@@ -2461,4 +2475,4 @@ cffi = ["cffi (>=1.17,<2.0)", "cffi (>=2.0.0b)"]
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.12"
-content-hash = "3e0451e2adaec41d26fdc1790e7d8f2da9e574fc6959f72409fdaa04cb1fd9f5"
+content-hash = "2731156d4bd203404da61a85dffb2854c26262f0cfb20a7852973309be41d505"

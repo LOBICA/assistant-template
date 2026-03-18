@@ -7,7 +7,7 @@ It provides a single, opinionated baseline:
 
 - One `SingleAgent` workflow.
 - Current date/time context injected before each model response.
-- A simple async entrypoint showing invocation with a stable `thread_id`.
+- A Click-based CLI that supports interactive chat and one-shot prompts.
 
 ## High-Level Flow
 
@@ -33,10 +33,14 @@ It provides a single, opinionated baseline:
 
 ### `assistant_template/main.py`
 
+- Exposes a Click command entrypoint for conversational CLI usage.
 - Loads environment variables from `.env`.
 - Builds the graph using `OPENAI_API_KEY`.
-- Invokes once with a default prompt asking for current date/time.
-- Prints the assistant output.
+- Generates a random `thread_id` once per execution and reuses it for the entire run.
+- Supports two execution modes:
+  - Interactive chat loop with persistent thread context.
+  - One-shot mode via `--message`.
+- Formats model output into human-readable text before printing.
 
 ## Entrypoint Chaining Behavior
 
