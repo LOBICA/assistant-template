@@ -55,6 +55,25 @@ poetry run assistant-template --message "What time is it now?"
 
 The CLI generates a random `thread_id` automatically for each execution and reuses it for that run.
 
+## Using As A Dependency
+
+You can consume this template, or a project derived from it, directly from GitHub without publishing to PyPI.
+
+### Poetry
+
+```toml
+[tool.poetry.dependencies]
+my-assistant = { git = "https://github.com/your-org/your-repo.git", tag = "v0.1.0" }
+```
+
+### pip
+
+```bash
+pip install "git+https://github.com/your-org/your-repo.git@v0.1.0"
+```
+
+The packaged distribution includes only the runtime package under `assistant_template/` plus standard package metadata.
+
 ## Development Commands
 
 Use Makefile commands similar to `assistant` and `assistant_core`:

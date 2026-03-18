@@ -6,6 +6,12 @@ authors = ["assistant-template contributors"]
 license = "MIT"
 readme = "README.md"
 packages = [{ include = "assistant_template" }]
+exclude = [
+	"tests/**",
+	".coverage",
+	".env",
+	".pytest_cache/**",
+]
 
 [tool.poetry.dependencies]
 python = "^3.12"
