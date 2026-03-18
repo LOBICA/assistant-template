@@ -55,6 +55,17 @@ poetry run assistant-template --message "What time is it now?"
 
 The CLI generates a random `thread_id` automatically for each execution and reuses it for that run.
 
+## Development Commands
+
+Use Makefile commands similar to `assistant` and `assistant_core`:
+
+```bash
+make format
+make lint
+```
+
+These run `black`, `isort`, and `flake8` with project settings.
+
 ## Optional Configuration
 
 ### LangSmith Tracing (Optional)
